@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isMember(budgetId) {
+      return signedIn() && exists(/databases/$(database)/documents/budgets/$(budgetId)/members/$(uid()));
+    }
+
+    function isOwner(budgetId) {
+      return isMember(budgetId)
+        && get(/databases/$(database)/documents/budgets/$(budgetId)/members/$(uid())).data.role == 'owner';
+    }
+
+    function validInvite(budgetId, token) {
+      return token is string
+        && exists(/databases/$(database)/documents/budgets/$(budgetId)/invites/$(token))
+        && get(/databases/$(database)/documents/budgets/$(budgetId)/invites/$(token)).data.expiresAt > request.time;
+    }
+
+    match /users/{userId}/budgets/{budgetId} {
+      allow read, write: if signedIn() && uid() == userId;
+    }
+
+    match /budgets/{budgetId} {
+      allow get: if isMember(budgetId);
+      allow create: if signedIn() && request.resource.data.createdBy == uid();
+      allow update: if isMember(budgetId);
+      allow delete: if isOwner(budgetId);
+
+      match /members/{memberId} {
+        allow read: if isMember(budgetId);
+        allow create: if signedIn()
+          && uid() == memberId
+          && (
+            get(/databases/$(database)/documents/budgets/$(budgetId)).data.createdBy == uid()
+            || (
+              request.resource.data.role == 'member'
+              && validInvite(budgetId, request.resource.data.inviteToken)
+            )
+          );
+        allow delete: if signedIn() && (uid() == memberId || isOwner(budgetId));
+        allow update: if isOwner(budgetId);
+      }
+
+      match /invites/{token} {
+        allow get: if signedIn();
+        allow list: if isMember(budgetId);
+        allow create, delete: if isMember(budgetId);
+        allow update: if false;
+      }
+
+      match /entries/{entryId} {
+        allow read: if isMember(budgetId);
+        allow create: if isMember(budgetId) && request.resource.data.authorUid == uid();
+        allow update, delete: if isMember(budgetId);
+      }
+
+      match /tags/{tagId} {
+        allow read, write: if isMember(budgetId);
+      }
+    }
+
+    match /rates/{rateId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.rates is map;
+      allow update, delete: if false;
+    }
+  }
+}

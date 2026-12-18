@@ -1,12 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { RouterProvider } from 'react-router';
 
 import '@/index.css';
 
-import { router } from '@/app/router';
-import { store } from '@/app/store';
+import { SetupNotice } from '@/app/SetupNotice';
+import { isFirebaseConfigured } from '@/shared/firebaseConfig';
 
 const container = document.getElementById('root');
 
@@ -14,10 +12,24 @@ if (!container) {
   throw new Error('Не найден #root в index.html');
 }
 
-createRoot(container).render(
-  <StrictMode>
-    <Provider store={store}>
-      <RouterProvider router={router} />
-    </Provider>
-  </StrictMode>,
-);
+const root = createRoot(container);
+
+if (isFirebaseConfigured) {
+  const { RouterProvider } = await import('react-router');
+  const { router } = await import('@/app/router');
+  const { AuthProvider } = await import('@/features/auth/AuthProvider');
+
+  root.render(
+    <StrictMode>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </StrictMode>,
+  );
+} else {
+  root.render(
+    <StrictMode>
+      <SetupNotice />
+    </StrictMode>,
+  );
+}

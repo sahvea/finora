@@ -1,0 +1,28 @@
+import { createBrowserRouter } from 'react-router';
+
+import { AppLayout } from '@/app/AppLayout';
+import { AuthGate } from '@/app/AuthGate';
+import { HistoryPage } from '@/pages/HistoryPage';
+import { HomePage } from '@/pages/HomePage';
+import { SettingsPage } from '@/pages/SettingsPage';
+import { StatsPage } from '@/pages/StatsPage';
+
+export const router = createBrowserRouter(
+  [
+    {
+      element: <AuthGate />,
+      children: [
+        {
+          element: <AppLayout />,
+          children: [
+            { index: true, element: <HomePage /> },
+            { path: 'history', element: <HistoryPage /> },
+            { path: 'stats', element: <StatsPage /> },
+            { path: 'settings', element: <SettingsPage /> },
+          ],
+        },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);

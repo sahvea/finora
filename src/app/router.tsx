@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 
 import { AppLayout } from '@/app/AppLayout';
 import { AuthGate } from '@/app/AuthGate';
+import { EntryPage } from '@/pages/EntryPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { HomePage } from '@/pages/HomePage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -12,6 +13,7 @@ export const router = createBrowserRouter(
     {
       element: <AuthGate />,
       children: [
+        { path: 'new/:kind', element: <EntryPage /> },
         {
           element: <AppLayout />,
           children: [

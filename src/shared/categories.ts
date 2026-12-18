@@ -27,8 +27,8 @@ export const INCOME_SOURCE_IDS = ['salary', 'transfer', 'gift', 'other'] as cons
 export type IncomeSourceId = (typeof INCOME_SOURCE_IDS)[number];
 
 export const INCOME_SOURCES: Record<IncomeSourceId, { id: IncomeSourceId; title: string }> = {
-  salary: { id: 'salary', title: 'зарплата' },
-  transfer: { id: 'transfer', title: 'перевод' },
-  gift: { id: 'gift', title: 'подарок' },
-  other: { id: 'other', title: 'прочее' },
+  salary: { id: 'salary', title: 'Зарплата' },
+  transfer: { id: 'transfer', title: 'Перевод' },
+  gift: { id: 'gift', title: 'Подарок' },
+  other: { id: 'other', title: 'Прочее' },
 };

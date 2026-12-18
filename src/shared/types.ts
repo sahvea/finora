@@ -9,9 +9,15 @@ export type Budget = {
   name: string;
   baseCurrency: CurrencyCode;
   monthlyLimitMinor: number;
-  members: Record<string, MemberRole>;
-  memberIds: string[];
-  createdAt: Timestamp;
+  createdBy: string;
+  createdAt: Timestamp | null;
+};
+
+export type Member = {
+  role: MemberRole;
+  name: string;
+  joinedAt: Timestamp | null;
+  inviteToken?: string;
 };
 
 export type Tag = {
@@ -36,24 +42,21 @@ export type Entry = {
   sourceId: IncomeSourceId | null;
   comment: string;
   authorUid: string;
-  createdAt: Timestamp;
+  authorName: string;
+  createdAt: Timestamp | null;
 };
+
+export type EntryWithId = Entry & { id: string };
 
 export type RatesDoc = {
   base: CurrencyCode;
   rates: Record<string, number>;
   source: string;
-  fetchedAt: Timestamp;
+  fetchedAt: Timestamp | null;
 };
 
 export type Invite = {
-  budgetId: string;
   createdBy: string;
   expiresAt: Timestamp;
   usedBy: string | null;
-};
-
-export type ExcludedFromStats = {
-  categoryIds: CategoryId[];
-  tagIds: string[];
 };

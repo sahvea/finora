@@ -20,13 +20,14 @@ export const parseAmount = (input: string, code: CurrencyCode) => {
 
 export const formatMinor = (amountMinor: number, code: CurrencyCode) => {
   const fractionDigits = CURRENCIES[code].minorUnits;
-
-  return new Intl.NumberFormat('ru-RU', {
+  const formatted = new Intl.NumberFormat('ru-RU', {
     style: 'currency',
     currency: code,
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
   }).format(amountMinor / minorFactor(code));
+
+  return formatted.replace('-', '\u2212').replace('RSD', CURRENCIES.RSD.sign);
 };
 
 export const formatSignedMinor = (amountMinor: number, code: CurrencyCode) => {
@@ -45,3 +46,16 @@ export const convertMinor = (
 
   return Math.round(amount * rate * minorFactor(to));
 };
+
+export const formatAmountOnly = (amountMinor: number, code: CurrencyCode) => {
+  const fractionDigits = CURRENCIES[code].minorUnits;
+
+  return new Intl.NumberFormat('ru-RU', {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })
+    .format(amountMinor / minorFactor(code))
+    .replace('-', '\u2212');
+};
+
+export const currencySign = (code: CurrencyCode) => CURRENCIES[code].sign;

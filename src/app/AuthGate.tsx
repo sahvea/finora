@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 
+import { BudgetProvider } from '@/features/budget/BudgetProvider';
 import { SignInScreen } from '@/features/auth/SignInScreen';
 import { useAuth } from '@/features/auth/useAuth';
 
@@ -14,5 +15,9 @@ export const AuthGate = () => {
     return <SignInScreen />;
   }
 
-  return <Outlet />;
+  return (
+    <BudgetProvider>
+      <Outlet />
+    </BudgetProvider>
+  );
 };

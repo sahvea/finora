@@ -12,7 +12,7 @@
 | Стили           | Tailwind CSS v4 + shadcn/ui (Radix)      |
 | Бэкенд          | Firebase 13 — Auth (Google) + Firestore  |
 | Офлайн          | vite-plugin-pwa (Workbox) + кэш Firestore |
-| Хостинг         | GitHub Pages                             |
+| Хостинг         | Firebase Hosting                         |
 | Формат и линтер | Prettier + oxlint                        |
 
 Redux Toolkit остаётся в зависимостях, но в коде не используется: Firestore сам отдаёт реактивные подписки, дублировать их в сторе незачем. Клиентское состояние — выбранный месяц и фильтры — живёт в адресе страницы.
@@ -20,8 +20,8 @@ Redux Toolkit остаётся в зависимостях, но в коде н�
 ## Команды
 
 ```
-npm run dev        дев-сервер на http://localhost:5173/finora/
-npm run build      сборка в dist, включая 404.html для Pages
+npm run dev        дев-сервер на http://localhost:5173/
+npm run build      сборка в dist
 npm run preview    просмотр собранного
 npm run check      prettier + oxlint + tsc
 ```
@@ -65,15 +65,23 @@ rates/{YYYY-MM-DD_BASE}             курсы на день, общие для 
 
 Основной размер экрана — 390×844, как у iPhone 13. В установленном приложении сверху уходит статус-бар, снизу индикатор, поэтому отступы берутся из `env(safe-area-inset-*)` через утилиты `pt-safe`, `pb-safe`, `px-safe`.
 
-Вход через Google в установленной на экран «Домой» PWA не работает через всплывающее окно: iOS открывает страницу провайдера в контексте, до которого приложение не дотягивается. Поэтому в standalone используется `signInWithRedirect`, а в браузере — `signInWithPopup`. Если редирект через домен `*.firebaseapp.com` не переживёт ITP, лечится своим доменом: приложение на `app.домен`, обработчик входа на `auth.домен` через Firebase Hosting, и тогда редирект идёт внутри одного домена.
+Вход через Google в установленной на экран «Домой» PWA не работает через всплывающее окно: iOS открывает страницу провайдера в контексте, до которого приложение не дотягивается. Поэтому в standalone используется `signInWithRedirect`, а в браузере — `signInWithPopup`.
+
+Редиректу нужно, чтобы приложение и обработчик входа жили на одном origin. На GitHub Pages это условие не выполнялось: приложение на `sahvea.github.io`, обработчик на домене Firebase, и Safari в установленной PWA не отдавал хранилище чужому домену — вход проходил, но сессия терялась. Поэтому приложение переехало на Firebase Hosting, где оба адреса совпадают.
+
+**Адрес приложения — `https://finora-pi.web.app/`**, и `VITE_FIREBASE_AUTH_DOMAIN` равен тому же `finora-pi.web.app`. Это отдельный сайт Hosting внутри проекта `finora-app-dd887`; обработчик `/__/auth/handler` Firebase отдаёт на любом сайте проекта, поэтому origin приложения и обработчика совпадают.
+
+Чтобы вход работал на таком домене, в консолях заданы две вещи: `finora-pi.web.app` добавлен в Authentication → Settings → Authorized domains, а `https://finora-pi.web.app/__/auth/handler` — в Authorized redirect URIs у OAuth-клиента «Web client (auto created by Google Service)» в Google Cloud → APIs & Services → Credentials. При смене домена оба списка нужно править заново.
 
 ## Деплой
 
-Перед первым запуском Pages нужно включить вручную: Settings → Pages → Build and deployment → Source → GitHub Actions. Автоматически этого не сделать: входу `enablement` у `configure-pages` нужен токен с правами администратора репозитория, а штатного `GITHUB_TOKEN` ему не хватает.
+`.github/workflows/deploy.yml` при пуше в `main` собирает проект и выкатывает `dist` на Firebase Hosting, в канал `live`. Ключи Firebase подставляются из переменных репозитория (Settings → Secrets and variables → Actions → Variables), а доступ к проекту — из секрета `FIREBASE_SERVICE_ACCOUNT_FINORA_E887D`.
 
-`.github/workflows/deploy.yml` собирает проект и публикует `dist` на GitHub Pages при пуше в `main`. Ключи Firebase подставляются из переменных репозитория (Settings → Secrets and variables → Actions → Variables).
+Пока секрета нет, шаг деплоя пропускается по условию `if`, и сборка в Actions просто проверяет проект; выкатывать в этом случае можно локально командой `npx -y firebase-tools@latest deploy --only hosting`.
 
-Базовый путь берётся из переменной `BASE_PATH`, по умолчанию `/finora/`. У Pages нет правил переписывания адресов, поэтому сборка кладёт рядом с `index.html` его копию `404.html` — так прямой заход на внутренний адрес открывает приложение.
+Секрет создаётся один раз командой `npx -y firebase-tools@latest init hosting:github`: она заводит сервисный аккаунт, кладёт его ключ в секреты репозитория и предлагает написать свои workflow-файлы — от них можно отказаться, деплой уже описан в `deploy.yml`.
+
+Правила и индексы Firestore выкатываются отдельно, командой из раздела про настройку: Actions их не трогает.
 
 ## Стиль кода
 

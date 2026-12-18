@@ -1,23 +1,12 @@
-import { copyFile } from 'node:fs/promises';
 import { fileURLToPath, URL } from 'node:url';
 
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const base = process.env.BASE_PATH ?? '/finora/';
-
-const spaFallback = (): Plugin => ({
-  name: 'finora-pages-spa-fallback',
-  apply: 'build',
-  closeBundle: async () => {
-    await copyFile('dist/index.html', 'dist/404.html');
-  },
-});
-
 export default defineConfig({
-  base,
+  base: '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -29,9 +18,9 @@ export default defineConfig({
         short_name: 'Finora',
         description: 'Учёт трат и бюджета для семьи и друзей',
         lang: 'ru',
-        id: base,
-        start_url: base,
-        scope: base,
+        id: '/',
+        start_url: '/',
+        scope: '/',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#FFFFFF',
@@ -42,7 +31,6 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/__/],
       },
     }),
-    spaFallback(),
   ],
   resolve: {
     alias: {

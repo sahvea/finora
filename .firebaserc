@@ -1,7 +1,5 @@
 {
   "projects": {
-    "finora": "finora-e887d"
-  },
-  "targets": {},
-  "etags": {}
+    "default": "finora-app-dd887"
+  }
 }

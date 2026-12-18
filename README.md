@@ -32,7 +32,7 @@ npm run check      prettier + oxlint + tsc
 
 1. Создать проект в консоли Firebase, включить Authentication → Google и Firestore.
 2. Скопировать `.env.example` в `.env.local` и заполнить ключи веб-приложения.
-3. Выкатить правила и индексы: `npx firebase deploy --only firestore`.
+3. Выкатить правила и индексы: `npx -y firebase-tools@latest deploy --only firestore`. CLI называется `firebase-tools`, а не `firebase` — пакет `firebase` в зависимостях это SDK, без исполняемого файла. Нужен Node 22 или новее.
 4. В Authentication → Settings → Authorized domains добавить домен Pages.
 
 Ключи веб-приложения публичны по своей природе: доступ к данным ограничивают только правила в `firestore.rules`.

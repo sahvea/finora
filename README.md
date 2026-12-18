@@ -69,6 +69,8 @@ rates/{YYYY-MM-DD_BASE}             курсы на день, общие для 
 
 ## Деплой
 
+Перед первым запуском Pages нужно включить вручную: Settings → Pages → Build and deployment → Source → GitHub Actions. Автоматически этого не сделать: входу `enablement` у `configure-pages` нужен токен с правами администратора репозитория, а штатного `GITHUB_TOKEN` ему не хватает.
+
 `.github/workflows/deploy.yml` собирает проект и публикует `dist` на GitHub Pages при пуше в `main`. Ключи Firebase подставляются из переменных репозитория (Settings → Secrets and variables → Actions → Variables).
 
 Базовый путь берётся из переменной `BASE_PATH`, по умолчанию `/finora/`. У Pages нет правил переписывания адресов, поэтому сборка кладёт рядом с `index.html` его копию `404.html` — так прямой заход на внутренний адрес открывает приложение.

@@ -1,5 +1,5 @@
-import { monthTitle, shiftMonth } from '@/shared/date';
-import { ChevronLeftIcon, ChevronRightIcon } from '@/shared/icons';
+import { monthYear, shiftMonth } from '@/shared/date';
+import { PeriodSwitcher } from '@/shared/ui/PeriodSwitcher';
 
 type Props = {
   month: string;
@@ -7,34 +7,13 @@ type Props = {
   framed?: boolean;
 };
 
-export const MonthSwitcher = ({ month, onChange, framed = false }: Props) => {
-  const buttonClass = framed
-    ? 'flex size-36 items-center justify-center rounded-sm border border-border'
-    : 'flex size-28 items-center justify-center text-ink-faint';
-
-  return (
-    <div className={`flex items-center ${framed ? 'gap-8' : 'gap-14'}`}>
-      <button
-        type="button"
-        onClick={() => onChange(shiftMonth(month, -1))}
-        aria-label="Предыдущий месяц"
-        className={buttonClass}
-      >
-        <ChevronLeftIcon />
-      </button>
-      <div
-        className={framed ? 'w-150 text-center text-15 font-medium' : 'w-124 text-center text-14'}
-      >
-        {monthTitle(month)} {month.slice(0, 4)}
-      </div>
-      <button
-        type="button"
-        onClick={() => onChange(shiftMonth(month, 1))}
-        aria-label="Следующий месяц"
-        className={buttonClass}
-      >
-        <ChevronRightIcon />
-      </button>
-    </div>
-  );
-};
+export const MonthSwitcher = ({ month, onChange, framed = false }: Props) => (
+  <PeriodSwitcher
+    label={monthYear(month)}
+    onBack={() => onChange(shiftMonth(month, -1))}
+    onForward={() => onChange(shiftMonth(month, 1))}
+    backLabel="Предыдущий месяц"
+    forwardLabel="Следующий месяц"
+    framed={framed}
+  />
+);

@@ -9,6 +9,7 @@
 
   --spacing: 1px;
 
+  --text-10: 10px;
   --text-11: 11px;
   --text-12: 12px;
   --text-13: 13px;
@@ -16,6 +17,7 @@
   --text-15: 15px;
   --text-16: 16px;
   --text-17: 17px;
+  --text-18: 18px;
   --text-20: 20px;
   --text-22: 22px;
   --text-24: 24px;
@@ -51,9 +53,11 @@
   --color-border-soft: var(--border-soft);
   --color-ink-subtle: var(--ink-subtle);
   --color-ink-faint: var(--ink-faint);
+  --color-bar: var(--bar);
   --color-positive: var(--positive);
   --color-negative: var(--negative);
 
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
@@ -88,6 +92,7 @@
   --border-soft: #f0f0ed;
   --ink-subtle: #6e6e6e;
   --ink-faint: #a3a39e;
+  --bar: #d5d5d0;
   --positive: #0b7a4b;
   --negative: #c0362c;
 }

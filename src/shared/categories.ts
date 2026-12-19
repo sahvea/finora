@@ -22,6 +22,9 @@ export const CATEGORIES: Record<CategoryId, { id: CategoryId; title: string }> =
 
 export const CATEGORY_LIST = CATEGORY_IDS.map((id) => CATEGORIES[id]);
 
+export const isCategoryId = (value: string | undefined): value is CategoryId =>
+  value !== undefined && (CATEGORY_IDS as readonly string[]).includes(value);
+
 export const INCOME_SOURCE_IDS = ['salary', 'transfer', 'gift', 'other'] as const;
 
 export type IncomeSourceId = (typeof INCOME_SOURCE_IDS)[number];

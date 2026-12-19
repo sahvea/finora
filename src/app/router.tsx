@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import { AppLayout } from '@/app/AppLayout';
 import { AuthGate } from '@/app/AuthGate';
 import { EntryPage } from '@/pages/EntryPage';
+import { CategoryStatsPage } from '@/pages/CategoryStatsPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { HomePage } from '@/pages/HomePage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -20,6 +21,7 @@ export const router = createBrowserRouter(
             { index: true, element: <HomePage /> },
             { path: 'history', element: <HistoryPage /> },
             { path: 'stats', element: <StatsPage /> },
+            { path: 'stats/:categoryId', element: <CategoryStatsPage /> },
             { path: 'settings', element: <SettingsPage /> },
           ],
         },

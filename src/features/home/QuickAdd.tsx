@@ -1,10 +1,10 @@
 import {
-  CATEGORY_LIST,
   INCOME_SOURCES,
   INCOME_SOURCE_IDS,
   type CategoryId,
   type IncomeSourceId,
 } from '@/shared/categories';
+import { useOrderedCategories } from '@/features/budget/useOrderedCategories';
 import type { CurrencyCode } from '@/shared/currencies';
 import { CurrencyPicker } from '@/shared/ui/CurrencyPicker';
 import type { EntryType } from '@/shared/types';
@@ -45,6 +45,7 @@ export const QuickAdd = ({
   onOpen,
 }: Props) => {
   const income = type === 'income';
+  const categories = useOrderedCategories();
 
   return (
     <div className="flex flex-col gap-14 border-y border-border px-20 py-16">
@@ -81,7 +82,7 @@ export const QuickAdd = ({
                 {INCOME_SOURCES[id].title}
               </button>
             ))
-          : CATEGORY_LIST.map((category) => (
+          : categories.map((category) => (
               <button
                 key={category.id}
                 type="button"

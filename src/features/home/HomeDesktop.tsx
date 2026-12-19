@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useState } from 'react';
 
 import { addEntry } from '@/features/entries/entriesApi';
+import { useOrderedCategories } from '@/features/budget/useOrderedCategories';
 import { useTags } from '@/features/tags/useTags';
 import {
   CATEGORY_LIST,
@@ -53,6 +54,7 @@ export const HomeDesktop = ({
   const [error, setError] = useState<string | null>(null);
 
   const tags = useTags(budgetId);
+  const categories = useOrderedCategories();
   const tagTitles = Object.fromEntries(tags.map((tag) => [tag.id, tag.title]));
   const income = type === 'income';
   const amountMinor = parseAmount(amount, currency);
@@ -184,7 +186,7 @@ export const HomeDesktop = ({
                   id="desktop-category"
                   label="Категория"
                   value={categoryId}
-                  options={CATEGORY_LIST.map((category) => ({
+                  options={categories.map((category) => ({
                     value: category.id,
                     title: category.title,
                   }))}

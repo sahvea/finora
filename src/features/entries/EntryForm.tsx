@@ -3,10 +3,10 @@ import { useRef, useState, type RefObject } from 'react';
 import type { User } from 'firebase/auth';
 
 import { addEntry } from '@/features/entries/entriesApi';
+import { useOrderedCategories } from '@/features/budget/useOrderedCategories';
 import { createTag } from '@/features/tags/tagsApi';
 import { useTags } from '@/features/tags/useTags';
 import {
-  CATEGORY_LIST,
   INCOME_SOURCES,
   INCOME_SOURCE_IDS,
   type CategoryId,
@@ -60,6 +60,7 @@ export const EntryForm = ({
   const [amount, setAmount] = useState('');
   const [tagId, setTagId] = useState<string | null>(null);
   const [newTag, setNewTag] = useState<string | null>(null);
+  const categories = useOrderedCategories();
   const [comment, setComment] = useState('');
   const [date, setDate] = useState(today());
   const [saving, setSaving] = useState(false);
@@ -190,7 +191,7 @@ export const EntryForm = ({
                 {INCOME_SOURCES[id].title}
               </button>
             ))
-          : CATEGORY_LIST.map((category) => (
+          : categories.map((category) => (
               <button
                 key={category.id}
                 type="button"

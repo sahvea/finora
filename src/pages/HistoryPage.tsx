@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 
 import { useBudgetContext } from '@/features/budget/useBudgetContext';
 import { useMembers } from '@/features/budget/useMembers';
+import { useOrderedCategories } from '@/features/budget/useOrderedCategories';
 import { useMonthEntries } from '@/features/entries/useMonthEntries';
 import { HistoryDesktop } from '@/features/history/HistoryDesktop';
 import { HistoryMobile } from '@/features/history/HistoryMobile';
 import { EMPTY_FILTERS, type HistoryFilters } from '@/features/history/filters';
 import { useTags } from '@/features/tags/useTags';
-import { CATEGORY_LIST } from '@/shared/categories';
 import { currentMonth } from '@/shared/date';
 import { useMediaQuery } from '@/shared/useMediaQuery';
 
@@ -25,7 +25,7 @@ export const HistoryPage = () => {
     [tags],
   );
 
-  const categoryOptions = CATEGORY_LIST.map((category) => ({
+  const categoryOptions = useOrderedCategories().map((category) => ({
     value: category.id,
     title: category.title,
   }));

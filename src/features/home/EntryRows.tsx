@@ -8,14 +8,17 @@ type Props = {
   baseCurrency: CurrencyCode;
   tagTitles: Record<string, string>;
   divided?: boolean;
+  onPick?: (entry: EntryWithId) => void;
 };
 
-export const EntryRows = ({ entries, baseCurrency, tagTitles, divided = false }: Props) => (
+export const EntryRows = ({ entries, baseCurrency, tagTitles, divided = false, onPick }: Props) => (
   <div className="flex flex-col">
     {entries.map((entry) => (
-      <div
+      <button
         key={entry.id}
-        className={`flex items-baseline justify-between gap-12 ${
+        type="button"
+        onClick={() => onPick?.(entry)}
+        className={`flex w-full items-baseline justify-between gap-12 text-left ${
           divided ? 'border-t border-border-soft py-9' : 'py-8'
         }`}
       >
@@ -32,7 +35,7 @@ export const EntryRows = ({ entries, baseCurrency, tagTitles, divided = false }:
           {entry.type === 'income' ? '+' : '−'}
           {formatMinor(entry.baseAmountMinor, baseCurrency)}
         </span>
-      </div>
+      </button>
     ))}
   </div>
 );

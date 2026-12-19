@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useState } from 'react';
 
 import { addEntry } from '@/features/entries/entriesApi';
+import { useEntryCard } from '@/features/entries/useEntryCard';
 import { useOrderedCategories } from '@/features/budget/useOrderedCategories';
 import { useTags } from '@/features/tags/useTags';
 import {
@@ -56,6 +57,7 @@ export const HomeDesktop = ({
   const tags = useTags(budgetId);
   const categories = useOrderedCategories();
   const tagTitles = Object.fromEntries(tags.map((tag) => [tag.id, tag.title]));
+  const { open, card } = useEntryCard(baseCurrency, tagTitles);
   const income = type === 'income';
   const amountMinor = parseAmount(amount, currency);
   const ready = amountMinor !== null && amountMinor > 0 && !saving;
@@ -315,9 +317,11 @@ export const HomeDesktop = ({
                     <span className="tabular">{formatSignedMinor(total, baseCurrency)}</span>
                   </div>
                   {rows.map((entry) => (
-                    <div
+                    <button
                       key={entry.id}
-                      className="flex items-center gap-16 border-t border-border-soft py-12"
+                      type="button"
+                      onClick={() => open(entry)}
+                      className="flex w-full items-center gap-16 border-t border-border-soft py-12 text-left"
                     >
                       <div className="min-w-0 flex-2 truncate text-15 font-medium">
                         {entryTitle(entry)}
@@ -334,7 +338,7 @@ export const HomeDesktop = ({
                         {entry.type === 'income' ? '+' : '−'}
                         {formatMinor(entry.baseAmountMinor, baseCurrency)}
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               );
@@ -368,6 +372,8 @@ export const HomeDesktop = ({
           </div>
         </div>
       </div>
+
+      {card}
     </div>
   );
 };

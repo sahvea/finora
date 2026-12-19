@@ -44,7 +44,12 @@ export const StatsDesktop = ({
   tags,
   members,
 }: Props) => {
-  const [opened, setOpened] = useState('');
+  const [opened, setOpened] = useState<string[]>([]);
+
+  const toggle = (categoryId: string) =>
+    setOpened((state) =>
+      state.includes(categoryId) ? state.filter((id) => id !== categoryId) : [...state, categoryId],
+    );
 
   const stats = [
     {
@@ -104,15 +109,17 @@ export const StatsDesktop = ({
                   <ShareRows
                     rows={[category]}
                     baseCurrency={baseCurrency}
-                    onPick={() => setOpened(opened === category.key ? '' : category.key)}
+                    onPick={() => toggle(category.key)}
                     trailing={() => (
                       <ChevronDownIcon
-                        className={`text-ink-faint ${opened === category.key ? 'rotate-180' : ''}`}
+                        className={`text-ink-faint ${
+                          opened.includes(category.key) ? 'rotate-180' : ''
+                        }`}
                       />
                     )}
                   />
 
-                  {opened === category.key ? (
+                  {opened.includes(category.key) ? (
                     <div className="mt-14 mb-4 ml-16 border-l border-border pl-16">
                       {(categoryTags[category.key] ?? []).length === 0 ? (
                         <div className="text-13 text-ink-subtle">Теги не проставлены</div>

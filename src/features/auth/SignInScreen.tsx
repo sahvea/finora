@@ -7,7 +7,7 @@ export const SignInScreen = () => {
     <div className="flex flex-1 flex-col items-center justify-center gap-24 px-32 text-center">
       <div className="flex flex-col gap-10">
         <div className="text-20 font-semibold tracking-tight">Finora</div>
-        <div className="text-14 text-ink-subtle">Траты и бюджет для себя, семьи и пары друзей</div>
+        <div className="text-14 text-ink-subtle">Траты и бюджет</div>
       </div>
 
       <button

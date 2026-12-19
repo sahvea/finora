@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { EntryRows } from '@/features/home/EntryRows';
+import { useEntryCard } from '@/features/entries/useEntryCard';
 import type { CurrencyCode } from '@/shared/currencies';
 import { currentMonth, dayTitle, today } from '@/shared/date';
 import { formatSignedMinor } from '@/shared/money';
@@ -21,6 +22,8 @@ const dayTotal = (entries: EntryWithId[]) =>
   );
 
 export const MobileEntries = ({ month, entries, baseCurrency, tagTitles }: Props) => {
+  const { open, card } = useEntryCard(baseCurrency, tagTitles);
+
   if (month === currentMonth()) {
     const todayEntries = entries.filter((entry) => entry.date === today());
 
@@ -40,7 +43,12 @@ export const MobileEntries = ({ month, entries, baseCurrency, tagTitles }: Props
         {todayEntries.length === 0 ? (
           <div className="text-13 text-ink-faint">Сегодня записей нет</div>
         ) : (
-          <EntryRows entries={todayEntries} baseCurrency={baseCurrency} tagTitles={tagTitles} />
+          <EntryRows
+            entries={todayEntries}
+            baseCurrency={baseCurrency}
+            tagTitles={tagTitles}
+            onPick={open}
+          />
         )}
 
         {entries.length === 0 ? null : (
@@ -48,6 +56,8 @@ export const MobileEntries = ({ month, entries, baseCurrency, tagTitles }: Props
             Все траты
           </Link>
         )}
+
+        {card}
       </div>
     );
   }
@@ -74,7 +84,12 @@ export const MobileEntries = ({ month, entries, baseCurrency, tagTitles }: Props
                   {formatSignedMinor(dayTotal(rows), baseCurrency)}
                 </div>
               </div>
-              <EntryRows entries={rows} baseCurrency={baseCurrency} tagTitles={tagTitles} />
+              <EntryRows
+                entries={rows}
+                baseCurrency={baseCurrency}
+                tagTitles={tagTitles}
+                onPick={open}
+              />
             </div>
           );
         })
@@ -85,6 +100,8 @@ export const MobileEntries = ({ month, entries, baseCurrency, tagTitles }: Props
           Все траты
         </Link>
       )}
+
+      {card}
     </div>
   );
 };

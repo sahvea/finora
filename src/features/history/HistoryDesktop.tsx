@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { applyFilters, hasFilters, type HistoryFilters } from '@/features/history/filters';
+import { useEntryCard } from '@/features/entries/useEntryCard';
 import { MonthSwitcher } from '@/features/home/MonthSwitcher';
 import { CATEGORIES } from '@/shared/categories';
 import type { CurrencyCode } from '@/shared/currencies';
@@ -45,6 +46,7 @@ export const HistoryDesktop = ({
   memberOptions,
 }: Props) => {
   const [sort, setSort] = useState<Sort>(null);
+  const { open, card } = useEntryCard(baseCurrency, tagTitles);
 
   const found = applyFilters(entries, filters, tagTitles);
   const spent = found
@@ -223,9 +225,11 @@ export const HistoryDesktop = ({
           </div>
         ) : (
           sorted.map((entry) => (
-            <div
+            <button
               key={entry.id}
-              className="flex items-center gap-16 border-b border-border-soft py-12 text-15"
+              type="button"
+              onClick={() => open(entry)}
+              className="flex w-full items-center gap-16 border-b border-border-soft py-12 text-left text-15"
             >
               <div className="w-110 shrink-0 text-ink-subtle">{dayTitle(entry.date)}</div>
               <div className="min-w-0 flex-2 truncate font-medium">{entryTitle(entry)}</div>
@@ -250,10 +254,12 @@ export const HistoryDesktop = ({
                 {entry.type === 'income' ? '+' : '−'}
                 {formatMinor(entry.baseAmountMinor, baseCurrency)}
               </div>
-            </div>
+            </button>
           ))
         )}
       </div>
+
+      {card}
     </div>
   );
 };

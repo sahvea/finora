@@ -8,6 +8,7 @@ import {
   type HistoryFilters,
 } from '@/features/history/filters';
 import { EntryRows } from '@/features/home/EntryRows';
+import { useEntryCard } from '@/features/entries/useEntryCard';
 import { MonthSwitcher } from '@/features/home/MonthSwitcher';
 import type { CurrencyCode } from '@/shared/currencies';
 import { dayTitle } from '@/shared/date';
@@ -48,6 +49,7 @@ export const HistoryMobile = ({
   memberOptions,
 }: Props) => {
   const [visibleDays, setVisibleDays] = useState(STEP);
+  const { open, card } = useEntryCard(baseCurrency, tagTitles);
   const [searching, setSearching] = useState(false);
 
   const found = applyFilters(entries, filters, tagTitles);
@@ -158,6 +160,7 @@ export const HistoryMobile = ({
                   baseCurrency={baseCurrency}
                   tagTitles={tagTitles}
                   divided
+                  onPick={open}
                 />
               </div>
             ))}
@@ -174,6 +177,8 @@ export const HistoryMobile = ({
           </>
         )}
       </div>
+
+      {card}
     </div>
   );
 };

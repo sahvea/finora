@@ -76,6 +76,7 @@ export const Dropdown = ({
           className={menuItemClass(option.value === value)}
         >
           <span className="truncate">{option.title}</span>
+          {option.hint ? <span className="text-ink-subtle">{option.hint}</span> : null}
         </button>
       ))}
     </>
@@ -88,11 +89,13 @@ export const Dropdown = ({
         id={id}
         onClick={() => setOpen((state) => !state)}
         aria-expanded={open}
-        className={triggerClass(size, active)}
+        className={triggerClass(size, active && clearable)}
       >
         <span className="truncate">{picked?.title ?? (active ? resetTitle : label)}</span>
         <ChevronDownIcon
-          className={`shrink-0 ${active && size === 'chip' ? 'text-background' : 'text-ink-faint'}`}
+          className={`shrink-0 ${
+            active && clearable && size === 'chip' ? 'text-background' : 'text-ink-faint'
+          }`}
         />
       </button>
 

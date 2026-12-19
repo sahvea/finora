@@ -1,5 +1,13 @@
 import type { User } from 'firebase/auth';
-import { addDoc, collection, deleteDoc, doc, serverTimestamp } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  increment,
+  serverTimestamp,
+  updateDoc,
+} from 'firebase/firestore';
 
 import { loadRates, rateFor } from '@/features/rates/rates';
 import type { CategoryId, IncomeSourceId } from '@/shared/categories';
@@ -43,7 +51,7 @@ export const addEntry = async ({
     throw new Error(`Нет курса ${currency} к ${baseCurrency} на ${date}`);
   }
 
-  return addDoc(collection(db, 'budgets', budgetId, 'entries'), {
+  const created = await addDoc(collection(db, 'budgets', budgetId, 'entries'), {
     type,
     date,
     amountMinor,
@@ -60,6 +68,18 @@ export const addEntry = async ({
     authorName: user.displayName ?? user.email ?? 'Участник',
     createdAt: serverTimestamp(),
   });
+
+  if (categoryId) {
+    void updateDoc(doc(db, 'budgets', budgetId), {
+      [`categoryUse.${categoryId}`]: increment(1),
+    });
+  }
+
+  if (tagId) {
+    void updateDoc(doc(db, 'budgets', budgetId, 'tags', tagId), { useCount: increment(1) });
+  }
+
+  return created;
 };
 
 export const removeEntry = (budgetId: string, entryId: string) =>

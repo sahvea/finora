@@ -1,11 +1,11 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
-  limit,
-  query,
   serverTimestamp,
   setDoc,
+  Timestamp,
   updateDoc,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
@@ -43,9 +43,10 @@ export const createBudget = async (user: User) => {
 };
 
 export const findBudgetId = async (uid: string) => {
-  const own = await getDocs(query(collection(db, 'users', uid, 'budgets'), limit(1)));
+  const own = await getDocs(collection(db, 'users', uid, 'budgets'));
+  const ids = own.docs.map((item) => item.id);
 
-  return own.docs[0]?.id ?? null;
+  return ids.find((id) => id !== uid) ?? ids[0] ?? null;
 };
 
 const resolveBudgetId = async (user: User) =>
@@ -70,3 +71,41 @@ export const setMonthlyLimit = (budgetId: string, monthlyLimitMinor: number) =>
 
 export const setBaseCurrency = (budgetId: string, baseCurrency: string) =>
   updateDoc(doc(db, 'budgets', budgetId), { baseCurrency });
+
+export const setExclusions = (
+  budgetId: string,
+  excluded: { excludedCategories: string[]; excludedTags: string[] },
+) => updateDoc(doc(db, 'budgets', budgetId), excluded);
+
+const INVITE_DAYS = 7;
+
+export const createInvite = async (budgetId: string, uid: string) => {
+  const token = crypto.randomUUID();
+
+  await setDoc(doc(db, 'budgets', budgetId, 'invites', token), {
+    createdBy: uid,
+    expiresAt: Timestamp.fromMillis(Date.now() + INVITE_DAYS * 24 * 60 * 60 * 1000),
+    usedBy: null,
+  });
+
+  return token;
+};
+
+export const joinBudget = async (user: User, budgetId: string, token: string) => {
+  await setDoc(doc(db, 'budgets', budgetId, 'members', user.uid), {
+    role: 'member',
+    name: user.displayName ?? user.email ?? 'Участник',
+    joinedAt: serverTimestamp(),
+    inviteToken: token,
+  });
+
+  await setDoc(doc(db, 'users', user.uid, 'budgets', budgetId), {
+    addedAt: serverTimestamp(),
+  });
+};
+
+export const removeMember = (budgetId: string, memberId: string) =>
+  deleteDoc(doc(db, 'budgets', budgetId, 'members', memberId));
+
+export const forgetBudget = (uid: string, budgetId: string) =>
+  deleteDoc(doc(db, 'users', uid, 'budgets', budgetId));

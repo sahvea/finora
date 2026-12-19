@@ -35,3 +35,12 @@ export const INCOME_SOURCES: Record<IncomeSourceId, { id: IncomeSourceId; title:
   gift: { id: 'gift', title: 'Подарок' },
   other: { id: 'other', title: 'Прочее' },
 };
+
+export const orderedCategories = (use: Record<string, number> | undefined) =>
+  [...CATEGORY_LIST].sort((first, second) => {
+    const byUse = (use?.[second.id] ?? 0) - (use?.[first.id] ?? 0);
+
+    return byUse === 0
+      ? CATEGORY_IDS.indexOf(first.id) - CATEGORY_IDS.indexOf(second.id)
+      : byUse;
+  });

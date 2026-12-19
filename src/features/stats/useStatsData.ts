@@ -7,9 +7,19 @@ import { expensesOf, monthSeries, sumOf } from '@/features/stats/stats';
 import type { CategoryId } from '@/shared/categories';
 import { countedDays, monthOf, monthsOfYear, shiftMonth } from '@/shared/date';
 
-export const useStatsData = (budgetId: string | null, year: number, month: string) => {
+type Excluded = {
+  categories: string[];
+  tags: string[];
+};
+
+export const useStatsData = (
+  budgetId: string | null,
+  year: number,
+  month: string,
+  excluded: Excluded,
+) => {
   const months = useMemo(() => monthsOfYear(year), [year]);
-  const { entries, error } = useRangeEntries(budgetId, `${year - 1}-12`, `${year}-12`);
+  const { entries: loaded, error } = useRangeEntries(budgetId, `${year - 1}-12`, `${year}-12`);
   const tags = useTags(budgetId);
   const members = useMembers(budgetId);
 
@@ -27,6 +37,16 @@ export const useStatsData = (budgetId: string | null, year: number, month: strin
   const memberNames = useMemo(
     () => Object.fromEntries(members.map((member) => [member.id, member.name])),
     [members],
+  );
+
+  const entries = useMemo(
+    () =>
+      loaded.filter(
+        (entry) =>
+          !excluded.categories.includes(entry.categoryId ?? '') &&
+          !excluded.tags.includes(entry.tagId ?? ''),
+      ),
+    [loaded, excluded.categories, excluded.tags],
   );
 
   const series = useMemo(() => monthSeries(entries, months), [entries, months]);

@@ -11,6 +11,9 @@ export type Budget = {
   monthlyLimitMinor: number;
   createdBy: string;
   createdAt: Timestamp | null;
+  excludedCategories?: string[];
+  excludedTags?: string[];
+  categoryUse?: Record<string, number>;
 };
 
 export type Member = {
@@ -24,6 +27,7 @@ export type Tag = {
   categoryId: CategoryId;
   title: string;
   createdBy: string;
+  useCount?: number;
 };
 
 export type EntryType = 'expense' | 'income';

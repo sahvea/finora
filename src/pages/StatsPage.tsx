@@ -18,7 +18,10 @@ export const StatsPage = () => {
 
   const year = yearOf(month);
   const pickYear = (next: number) => setMonth(`${next}-${month.slice(5, 7)}`);
-  const data = useStatsData(budgetId, year, month);
+  const data = useStatsData(budgetId, year, month, {
+    categories: budget?.excludedCategories ?? [],
+    tags: budget?.excludedTags ?? [],
+  });
   const baseCurrency = budget?.baseCurrency ?? 'EUR';
 
   if (error ?? data.error) {

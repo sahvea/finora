@@ -1,7 +1,7 @@
 import { doc, onSnapshot } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
-import { ensureBudgetId } from '@/features/budget/budgetApi';
+import { ensureBudgetId, forgetBudget } from '@/features/budget/budgetApi';
 import { useAuth } from '@/features/auth/useAuth';
 import { db } from '@/shared/firebase';
 import type { Budget } from '@/shared/types';
@@ -54,10 +54,15 @@ export const useBudget = (): BudgetState => {
         setBudget(snapshot.exists() ? (snapshot.data() as Budget) : null);
       },
       (reason) => {
+        if (reason.code === 'permission-denied' && user) {
+          void forgetBudget(user.uid, budgetId).then(() => window.location.assign('/'));
+          return;
+        }
+
         setError(reason.message);
       },
     );
-  }, [budgetId]);
+  }, [budgetId, user]);
 
   return { budgetId, budget, loading: !budget && !error, error };
 };

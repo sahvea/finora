@@ -18,7 +18,10 @@ export const CategoryStatsPage = () => {
   const [month, setMonth] = useState(currentMonth());
 
   const year = yearOf(month);
-  const data = useStatsData(budgetId, year, month);
+  const data = useStatsData(budgetId, year, month, {
+    categories: budget?.excludedCategories ?? [],
+    tags: budget?.excludedTags ?? [],
+  });
   const baseCurrency = budget?.baseCurrency ?? 'EUR';
 
   if (!isCategoryId(categoryId)) {
@@ -44,7 +47,7 @@ export const CategoryStatsPage = () => {
   const share = data.spent > 0 ? Math.round((spent / data.spent) * 100) : 0;
 
   return (
-    <div className="mx-auto w-full max-w-640 flex-1 overflow-y-auto pb-24">
+    <div className="mx-auto min-h-0 w-full max-w-640 flex-1 overflow-y-auto pb-24">
       <div className="px-20 pt-safe">
         <div className="flex h-36 items-center justify-between">
           <div className="flex items-center gap-8">

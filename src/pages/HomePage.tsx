@@ -101,7 +101,7 @@ export const HomePage = () => {
   if (wide) {
     return (
       <div className="flex flex-1 flex-col">
-        <div className="mx-auto flex w-full max-w-1400 flex-wrap items-end justify-between gap-20 px-40 pt-28">
+        <div className="mx-auto flex w-full max-w-1400 items-start justify-between gap-20 px-40 pt-28">
           <BudgetHero
             budgetId={budgetId}
             baseCurrency={baseCurrency}
@@ -109,7 +109,9 @@ export const HomePage = () => {
             spentMinor={spentMinor}
             compact
           />
-          <MonthSwitcher month={month} onChange={setMonth} framed />
+          <div className="flex h-36 shrink-0 items-center">
+            <MonthSwitcher month={month} onChange={setMonth} framed />
+          </div>
         </div>
 
         <HomeDesktop

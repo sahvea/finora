@@ -82,8 +82,8 @@ export const HistoryDesktop = ({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="mx-auto w-full max-w-1400 shrink-0 px-40 pt-28">
-        <div className="flex flex-wrap items-center justify-between gap-20">
-          <div className="text-28 font-semibold tracking-tight">История</div>
+        <div className="flex h-36 items-center justify-between gap-20">
+          <div className="text-28 leading-36 font-semibold tracking-tight">История</div>
           <MonthSwitcher month={month} onChange={onMonth} framed />
         </div>
 

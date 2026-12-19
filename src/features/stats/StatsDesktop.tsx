@@ -63,8 +63,8 @@ export const StatsDesktop = ({
 
   return (
     <div className="mx-auto w-full max-w-1400 px-40 pt-28 pb-40">
-      <div className="flex flex-wrap items-center justify-between gap-20">
-        <div className="text-28 font-semibold tracking-tight">Статистика</div>
+      <div className="flex h-36 items-center justify-between gap-20">
+        <div className="text-28 leading-36 font-semibold tracking-tight">Статистика</div>
         <YearSwitcher year={year} onChange={onYear} framed />
       </div>
 

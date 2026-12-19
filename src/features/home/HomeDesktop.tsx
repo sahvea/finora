@@ -1,4 +1,5 @@
 import type { User } from 'firebase/auth';
+import { Link } from 'react-router';
 import { useState } from 'react';
 
 import { addEntry } from '@/features/entries/entriesApi';
@@ -13,9 +14,10 @@ import {
 import type { CurrencyCode } from '@/shared/currencies';
 import { dayTitle, today } from '@/shared/date';
 import { entryMeta, entryTitle } from '@/shared/entryLabels';
-import { ChevronDownIcon, SpinnerIcon } from '@/shared/icons';
+import { SpinnerIcon } from '@/shared/icons';
 import { formatMinor, formatSignedMinor, parseAmount } from '@/shared/money';
 import { CurrencyPicker } from '@/shared/ui/CurrencyPicker';
+import { Dropdown } from '@/shared/ui/Dropdown';
 import type { EntryType, EntryWithId } from '@/shared/types';
 
 type Props = {
@@ -28,9 +30,6 @@ type Props = {
   averageMinor: number;
   monthLabel: string;
 };
-
-const fieldClass =
-  'w-full min-w-0 appearance-none truncate bg-transparent text-16 font-medium leading-24 outline-none';
 
 export const HomeDesktop = ({
   budgetId,
@@ -159,20 +158,19 @@ export const HomeDesktop = ({
             <label htmlFor="desktop-source" className="block text-12 text-ink-subtle">
               Источник
             </label>
-            <div className="mt-6 flex items-center justify-between gap-8">
-              <select
+            <div className="mt-6">
+              <Dropdown
                 id="desktop-source"
+                label="Источник"
                 value={sourceId}
-                onChange={(event) => setSourceId(event.target.value as IncomeSourceId)}
-                className={fieldClass}
-              >
-                {INCOME_SOURCE_IDS.map((id) => (
-                  <option key={id} value={id}>
-                    {INCOME_SOURCES[id].title}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className="shrink-0 text-ink-faint" />
+                options={INCOME_SOURCE_IDS.map((id) => ({
+                  value: id,
+                  title: INCOME_SOURCES[id].title,
+                }))}
+                onPick={(next) => setSourceId(next as IncomeSourceId)}
+                size="inline"
+                clearable={false}
+              />
             </div>
           </div>
         ) : (
@@ -181,23 +179,25 @@ export const HomeDesktop = ({
               <label htmlFor="desktop-category" className="block text-12 text-ink-subtle">
                 Категория
               </label>
-              <div className="mt-6 flex items-center justify-between gap-8">
-                <select
+              <div className="mt-6">
+                <Dropdown
                   id="desktop-category"
+                  label="Категория"
                   value={categoryId}
-                  onChange={(event) => {
-                    setCategoryId(event.target.value as CategoryId);
-                    setTagId('');
+                  options={CATEGORY_LIST.map((category) => ({
+                    value: category.id,
+                    title: category.title,
+                  }))}
+                  onPick={(next) => {
+                    setCategoryId(next as CategoryId);
+
+                    if (tags.find((tag) => tag.id === tagId)?.categoryId !== next) {
+                      setTagId('');
+                    }
                   }}
-                  className={fieldClass}
-                >
-                  {CATEGORY_LIST.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.title}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDownIcon className="shrink-0 text-ink-faint" />
+                  size="inline"
+                  clearable={false}
+                />
               </div>
             </div>
 
@@ -205,21 +205,16 @@ export const HomeDesktop = ({
               <label htmlFor="desktop-tag" className="block text-12 text-ink-subtle">
                 Тег
               </label>
-              <div className="mt-6 flex items-center justify-between gap-8">
-                <select
+              <div className="mt-6">
+                <Dropdown
                   id="desktop-tag"
+                  label="без тега"
                   value={tagId}
-                  onChange={(event) => setTagId(event.target.value)}
-                  className={fieldClass}
-                >
-                  <option value="">без тега</option>
-                  {categoryTags.map((tag) => (
-                    <option key={tag.id} value={tag.id}>
-                      {tag.title}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDownIcon className="shrink-0 text-ink-faint" />
+                  options={categoryTags.map((tag) => ({ value: tag.id, title: tag.title }))}
+                  onPick={setTagId}
+                  size="inline"
+                  allLabel="без тега"
+                />
               </div>
             </div>
           </>
@@ -293,7 +288,12 @@ export const HomeDesktop = ({
 
       <div className="flex flex-wrap gap-48">
         <div className="min-w-0 flex-999 basis-440">
-          <div className="text-15 font-medium">Последние траты</div>
+          <div className="flex items-baseline justify-between gap-16">
+            <div className="text-15 font-medium">Последние траты</div>
+            <Link to="/history" className="text-14 text-ink-subtle">
+              Вся история
+            </Link>
+          </div>
 
           {days.length === 0 ? (
             <div className="mt-22 text-14 text-ink-subtle">В этом месяце записей пока нет</div>

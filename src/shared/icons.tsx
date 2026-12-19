@@ -140,3 +140,62 @@ export const SpinnerIcon = ({ className }: IconProps) => (
     <path d="M16 9a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
 );
+
+type SortIconProps = {
+  direction: 'asc' | 'desc' | null;
+};
+
+export const SortIcon = ({ direction }: SortIconProps) => (
+  <svg
+    width="10"
+    height="14"
+    viewBox="0 0 10 14"
+    fill="none"
+    aria-hidden="true"
+    className="shrink-0"
+  >
+    <path
+      d="m1.5 5.5 3.5-3.5 3.5 3.5"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity={direction === 'asc' ? 1 : 0.3}
+    />
+    <path
+      d="m1.5 8.5 3.5 3.5 3.5-3.5"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity={direction === 'desc' ? 1 : 0.3}
+    />
+  </svg>
+);
+
+export const SearchIcon = ({ className }: IconProps) => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 18 18"
+    fill="none"
+    aria-hidden="true"
+    className={className}
+  >
+    <circle cx="8" cy="8" r="5.4" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M12.2 12.2 16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+export const CloseIcon = ({ className }: IconProps) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);

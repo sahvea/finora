@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-
 import { CURRENCIES, CURRENCY_CODES, type CurrencyCode } from '@/shared/currencies';
 import { ChevronDownIcon } from '@/shared/icons';
+import { menuItemClass, menuPanelClass, useMenu } from '@/shared/ui/menu';
 
 type Props = {
   value: CurrencyCode;
@@ -11,24 +10,7 @@ type Props = {
 };
 
 export const CurrencyPicker = ({ value, onPick, size = 'text-22', align = 'left' }: Props) => {
-  const [open, setOpen] = useState(false);
-  const holder = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    const close = (event: MouseEvent) => {
-      if (!holder.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', close);
-
-    return () => document.removeEventListener('mousedown', close);
-  }, [open]);
+  const { open, setOpen, holder } = useMenu();
 
   return (
     <div ref={holder} className="relative inline-flex">
@@ -44,11 +26,7 @@ export const CurrencyPicker = ({ value, onPick, size = 'text-22', align = 'left'
       </button>
 
       {open ? (
-        <div
-          className={`absolute top-full z-20 mt-8 flex min-w-196 flex-col rounded-lg border border-border bg-background py-4 ${
-            align === 'right' ? 'right-0' : 'left-0'
-          }`}
-        >
+        <div className={`${menuPanelClass} ${align === 'right' ? 'right-0' : 'left-0'}`}>
           {CURRENCY_CODES.map((code) => (
             <button
               key={code}
@@ -57,9 +35,7 @@ export const CurrencyPicker = ({ value, onPick, size = 'text-22', align = 'left'
                 onPick(code);
                 setOpen(false);
               }}
-              className={`flex h-38 items-center gap-10 px-14 text-14 ${
-                code === value ? 'font-medium' : ''
-              }`}
+              className={menuItemClass(code === value)}
             >
               <span className="w-28 text-left text-ink-faint">{CURRENCIES[code].sign}</span>
               <span>{CURRENCIES[code].name}</span>

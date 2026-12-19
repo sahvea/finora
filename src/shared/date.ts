@@ -51,15 +51,8 @@ export const shiftMonth = (month: string, step: number) => {
 };
 
 export const dayTitle = (day: string) => {
-  const now = new Date();
-  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-
-  if (day === dayKey(now)) {
+  if (day === today()) {
     return 'Сегодня';
-  }
-
-  if (day === dayKey(yesterday)) {
-    return 'Вчера';
   }
 
   return `${Number(day.slice(8, 10))} ${MONTHS_GENITIVE[Number(day.slice(5, 7)) - 1]}`;

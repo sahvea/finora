@@ -23,9 +23,9 @@ export const MonthSwitcher = ({ month, onChange, framed = false }: Props) => {
         <ChevronLeftIcon />
       </button>
       <div
-        className={framed ? 'w-150 text-center text-15 font-medium' : 'w-96 text-center text-14'}
+        className={framed ? 'w-150 text-center text-15 font-medium' : 'w-124 text-center text-14'}
       >
-        {monthTitle(month)} {framed ? month.slice(0, 4) : null}
+        {monthTitle(month)} {month.slice(0, 4)}
       </div>
       <button
         type="button"

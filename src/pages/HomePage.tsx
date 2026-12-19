@@ -9,10 +9,10 @@ import { BudgetHero } from '@/features/home/BudgetHero';
 import { HomeDesktop } from '@/features/home/HomeDesktop';
 import { MonthSwitcher } from '@/features/home/MonthSwitcher';
 import { QuickAdd } from '@/features/home/QuickAdd';
-import { TodayList } from '@/features/home/TodayList';
+import { MobileEntries } from '@/features/home/MobileEntries';
 import type { CategoryId, IncomeSourceId } from '@/shared/categories';
 import type { CurrencyCode } from '@/shared/currencies';
-import { currentMonth, monthTitle, today } from '@/shared/date';
+import { currentMonth, monthTitle } from '@/shared/date';
 import { useMediaQuery } from '@/shared/useMediaQuery';
 import { useScrollLock } from '@/shared/useScrollLock';
 import type { EntryType } from '@/shared/types';
@@ -78,8 +78,6 @@ export const HomePage = () => {
     () => Object.fromEntries(tags.map((tag) => [tag.id, tag.title])),
     [tags],
   );
-
-  const todayEntries = useMemo(() => entries.filter((entry) => entry.date === today()), [entries]);
 
   const averageMinor = useMemo(() => {
     const days = new Set(entries.filter((entry) => entry.type === 'expense').map((e) => e.date));
@@ -157,9 +155,9 @@ export const HomePage = () => {
       />
 
       <div className="px-20 pt-10 pb-12">
-        <TodayList
-          day={today()}
-          entries={todayEntries}
+        <MobileEntries
+          month={month}
+          entries={entries}
           baseCurrency={baseCurrency}
           tagTitles={tagTitles}
         />

@@ -26,7 +26,7 @@ export const AppLayout = () => {
       .reduce((sum, entry) => sum + entry.baseAmountMinor, 0);
 
   return (
-    <div className="flex min-h-dvh flex-1 flex-col md:flex-row">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
       <nav className="sticky top-0 hidden h-dvh w-280 shrink-0 flex-col gap-28 overflow-hidden border-r border-border p-24 md:flex">
         <div className="text-16 font-semibold tracking-tight">{budget?.name ?? 'Finora'}</div>
 
@@ -64,11 +64,11 @@ export const AppLayout = () => {
         ) : null}
       </nav>
 
-      <main className="flex flex-1 flex-col">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         <Outlet />
       </main>
 
-      <nav className="sticky bottom-0 flex items-center justify-between border-t border-border bg-background px-28 pt-6 pb-safe md:hidden">
+      <nav className="flex shrink-0 items-center justify-between border-t border-border bg-background px-28 pt-6 pb-safe md:hidden">
         {NAV.map(({ to, label, Icon, end }) => (
           <NavLink
             key={to}

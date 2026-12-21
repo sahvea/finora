@@ -12,7 +12,6 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      pwaAssets: { config: true },
       manifest: {
         name: 'Finora — траты и бюджет',
         short_name: 'Finora',
@@ -25,9 +24,21 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#FFFFFF',
         theme_color: '#FFFFFF',
+        icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: 'maskable-icon-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,ico}'],
+        globIgnores: ['**/app-icon.png'],
         navigateFallbackDenylist: [/^\/__/],
       },
     }),

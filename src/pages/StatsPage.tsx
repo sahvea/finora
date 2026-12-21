@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LoadingScreen } from '@/shared/ui/LoadingScreen';
 import { useNavigate } from 'react-router';
 
 import { useBudgetContext } from '@/features/budget/useBudgetContext';
@@ -34,7 +35,7 @@ export const StatsPage = () => {
   }
 
   if (!budgetId || !budget) {
-    return <div className="flex flex-1 items-center justify-center text-14 text-ink-faint">…</div>;
+    return <LoadingScreen />;
   }
 
   const categories = categoryShares(data.monthExpenses);

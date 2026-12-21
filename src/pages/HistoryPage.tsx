@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { LoadingScreen } from '@/shared/ui/LoadingScreen';
 
 import { useBudgetContext } from '@/features/budget/useBudgetContext';
 import { useMembers } from '@/features/budget/useMembers';
@@ -48,7 +49,7 @@ export const HistoryPage = () => {
   }
 
   if (!budgetId || !budget) {
-    return <div className="flex flex-1 items-center justify-center text-14 text-ink-faint">…</div>;
+    return <LoadingScreen />;
   }
 
   const pickCategory = (categoryId: string) => {

@@ -221,7 +221,7 @@ export const SettingsDesktop = ({
         </div>
       </div>
 
-      <div className="mt-auto pt-36 text-12 text-ink-faint">Finora 0.1</div>
+      <div className="mt-auto pt-36 text-12 text-ink-faint">Finora {__APP_VERSION__}</div>
 
       {editor === 'tags' ? (
         <Modal

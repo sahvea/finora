@@ -242,7 +242,7 @@ export const SettingsMobile = ({
           </div>
         </Group>
 
-        <div className="pb-18 text-12 text-ink-faint">Finora 0.1</div>
+        <div className="pb-18 text-12 text-ink-faint">Finora {__APP_VERSION__}</div>
       </div>
 
       {pending ? (

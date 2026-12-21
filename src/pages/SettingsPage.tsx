@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LoadingScreen } from '@/shared/ui/LoadingScreen';
 
 import { useAuth } from '@/features/auth/useAuth';
 import {
@@ -35,7 +36,7 @@ export const SettingsPage = () => {
   }
 
   if (!budgetId || !budget || !user) {
-    return <div className="flex flex-1 items-center justify-center text-14 text-ink-faint">…</div>;
+    return <LoadingScreen />;
   }
 
   const baseCurrency = budget.baseCurrency;

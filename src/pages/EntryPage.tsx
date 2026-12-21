@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LoadingScreen } from '@/shared/ui/LoadingScreen';
 import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { useAuth } from '@/features/auth/useAuth';
@@ -30,7 +31,7 @@ export const EntryPage = () => {
   const [sourceId, setSourceId] = useState<IncomeSourceId>(handover.sourceId ?? 'salary');
 
   if (!budgetId || !user) {
-    return <div className="flex flex-1 items-center justify-center text-14 text-ink-faint">…</div>;
+    return <LoadingScreen />;
   }
 
   return (
